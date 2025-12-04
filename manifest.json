@@ -1,0 +1,14 @@
+{
+  "name": "CanvasKit",
+  "id": "CanvasKit-1991",
+  "api": "1.0.0",
+  "main": "src/main.js",
+  "ui": "src/ui/index.html",
+  "editorType": ["figma"],
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://api.openai.com"]
+  }
+}

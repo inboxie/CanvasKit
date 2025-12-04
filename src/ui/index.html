@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanvasKit</title>
+    <style>
+        :root {
+            --primary-500: #6366f1;
+            --primary-600: #5b5ce6;
+            --primary-100: #e0e7ff;
+            --primary-200: #c7d2fe;
+            --primary-300: #a5b4fc;
+            --primary-700: #4338ca;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --green-50: #ecfdf5;
+            --green-200: #bbf7d0;
+            --green-500: #10b981;
+            --green-600: #059669;
+            --green-700: #047857;
+            --red-50: #fef2f2;
+            --red-200: #fecaca;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-600);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-500);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: var(--primary-500);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-600);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .format-grid {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .format-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border: 2px solid var(--gray-200);
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .format-item:hover {
+            border-color: var(--primary-300);
+            background: var(--primary-50);
+        }
+        
+        .format-item.selected {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+        }
+        
+        .format-item.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-500);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        
+        .format-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-500);
+        }
+        
+        .format-preview {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--gray-300);
+            border-radius: 4px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 700;
+            color: var(--gray-600);
+            flex-shrink: 0;
+        }
+        
+        .format-info {
+            flex: 1;
+        }
+        
+        .format-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 12px;
+            margin-bottom: 1px;
+        }
+        
+        .format-dimensions {
+            font-size: 10px;
+            color: var(--gray-500);
+        }
+        
+        .progress-card {
+            background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+            border: 2px solid var(--primary-200);
+        }
+        
+        .progress-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .progress-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-500);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-700);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--primary-200);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-500);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .progress-text {
+            font-size: 11px;
+            color: var(--primary-700);
+            font-weight: 500;
+        }
+        
+        .status-card {
+            background: var(--green-50);
+            border: 2px solid var(--green-200);
+        }
+        
+        .canvas-list {
+            display: grid;
+            gap: 6px;
+            margin: 12px 0;
+        }
+        
+        .canvas-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        
+        .canvas-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .canvas-size {
+            color: var(--gray-500);
+            font-size: 10px;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .message-success {
+            background: var(--green-50);
+            color: var(--green-600);
+            border: 1px solid var(--green-200);
+        }
+        
+        .message-error {
+            background: var(--red-50);
+            color: var(--red-600);
+            border: 1px solid var(--red-200);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        .sync-progress {
+            background: linear-gradient(135deg, var(--green-50), var(--green-100));
+            border: 2px solid var(--green-200);
+        }
+
+        .sync-status {
+            margin-top: 12px;
+            padding: 8px;
+            background: var(--green-50);
+            border: 1px solid var(--green-200);
+            border-radius: 4px;
+            font-size: 11px;
+            color: var(--green-700);
+        }
+
+        .optimization-preview {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">CK</div>
+            CanvasKit
+        </div>
+        <div class="tagline">Master-Child Canvas System</div>
+    </div>
+
+    <!-- Step 1: Format Selection -->
+    <div class="card" id="setupCard">
+        <div class="card-title">
+            <div class="step-number">1</div>
+            Create Canvas Group
+        </div>
+        <p class="card-subtitle">Master canvas (1080×1080) will be created automatically. Select additional child formats to sync to.</p>
+        
+        <div class="format-grid">
+            <div class="format-item" data-format="instagram-story">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">9:16</div>
+                <div class="format-info">
+                    <div class="format-name">Instagram Story</div>
+                    <div class="format-dimensions">1080 × 1920</div>
+                </div>
+            </div>
+            
+            <div class="format-item" data-format="instagram-post">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">4:5</div>
+                <div class="format-info">
+                    <div class="format-name">Instagram Post</div>
+                    <div class="format-dimensions">1080 × 1350</div>
+                </div>
+            </div>
+            
+            <div class="format-item" data-format="facebook-post">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">16:9</div>
+                <div class="format-info">
+                    <div class="format-name">Facebook Post</div>
+                    <div class="format-dimensions">1200 × 630</div>
+                </div>
+            </div>
+            
+            <div class="format-item" data-format="linkedin-post">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">16:9</div>
+                <div class="format-info">
+                    <div class="format-name">LinkedIn Post</div>
+                    <div class="format-dimensions">1200 × 627</div>
+                </div>
+            </div>
+
+            <div class="format-item" data-format="twitter-post">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">16:9</div>
+                <div class="format-info">
+                    <div class="format-name">Twitter Post</div>
+                    <div class="format-dimensions">1200 × 675</div>
+                </div>
+            </div>
+            
+            <div class="format-item" data-format="youtube-thumbnail">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">16:9</div>
+                <div class="format-info">
+                    <div class="format-name">YouTube Thumbnail</div>
+                    <div class="format-dimensions">1280 × 720</div>
+                </div>
+            </div>
+            
+            <div class="format-item" data-format="presentation-slide">
+                <input type="checkbox" class="format-checkbox">
+                <div class="format-preview">16:9</div>
+                <div class="format-info">
+                    <div class="format-name">Presentation Slide</div>
+                    <div class="format-dimensions">1920 × 1080</div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="createBtn" class="btn btn-primary" disabled>
+            Create Canvas Group
+        </button>
+    </div>
+
+    <!-- Progress -->
+    <div class="card progress-card hidden" id="progressCard">
+        <div class="progress-header">
+            <div class="progress-icon">⚡</div>
+            <div class="progress-title">Creating Canvases...</div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Setting up...</div>
+    </div>
+
+    <!-- Sync Progress -->
+    <div class="card sync-progress hidden" id="syncProgressCard">
+        <div class="progress-header">
+            <div class="progress-icon">🔄</div>
+            <div class="progress-title">Syncing Canvases...</div>
+        </div>
+        <div class="progress-text" id="syncProgressText">Preparing sync...</div>
+    </div>
+
+    <!-- Step 2: Manual Sync Control -->
+    <div class="card status-card hidden" id="controlCard">
+        <div class="card-title">
+            <div class="step-number">2</div>
+            Sync Control
+        </div>
+        <p class="card-subtitle">Design on the master canvas (1080×1080), then sync to all child canvases.</p>
+        
+        <div style="background: white; border: 1px solid var(--gray-200); border-radius: 6px; padding: 12px; margin: 12px 0;">
+            <div style="font-weight: 600; font-size: 12px; color: var(--gray-900); margin-bottom: 4px;">
+                Master Canvas
+            </div>
+            <div id="masterCanvasName" style="font-size: 11px; color: var(--gray-600);">
+                Master Canvas (1080 × 1080)
+            </div>
+        </div>
+        
+        <div style="font-size: 12px; font-weight: 500; color: var(--gray-700); margin: 8px 0 4px 0;">
+            Child Canvases:
+        </div>
+        <div class="canvas-list" id="canvasList"></div>
+        
+        <button id="syncBtn" class="btn btn-primary" style="margin-top: 12px;">
+            <span>🔄</span>
+            Sync Master to All Children
+        </button>
+        
+        <div id="syncStatus" class="sync-status hidden"></div>
+    </div>
+
+    <!-- Step 3: Instagram Story Optimization -->
+    <div class="card hidden" id="optimizeCard">
+        <div class="card-title">
+            <div class="step-number">3</div>
+            Instagram Story Optimization
+        </div>
+        <p class="card-subtitle">CanvasKit can automatically optimize your Instagram Story format for mobile viewing.</p>
+        
+        <div class="optimization-preview" id="optimizationPreview">
+            <div style="font-size: 12px; color: var(--gray-600); margin-bottom: 8px;">
+                <strong>Auto-optimizations for Instagram Stories:</strong>
+            </div>
+            <ul style="font-size: 11px; color: var(--gray-500); margin: 0; padding-left: 16px;">
+                <li>Move content up 15% (thumb-safe zone)</li>
+                <li>Increase text sizes by 10% for mobile readability</li>
+                <li>Ensure no elements in bottom interaction area</li>
+            </ul>
+        </div>
+        
+        <div class="btn-group" style="margin-top: 16px;">
+            <button id="applyOptimizationBtn" class="btn btn-primary">
+                <span>✨</span>
+                Apply Story Optimization
+            </button>
+            <button id="skipOptimizationBtn" class="btn btn-secondary">
+                Skip
+            </button>
+        </div>
+        
+        <div id="optimizationStatus" class="sync-status hidden"></div>
+    </div>
+
+    <!-- Messages -->
+    <div id="messageContainer"></div>
+
+    <script>
+        class CanvasKitGeometric {
+            constructor() {
+                this.selectedFormats = [];
+                this.canvases = [];
+                this.masterCanvas = null;
+                this.childCanvases = [];
+                this.isActive = false;
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+            }
+            
+            setupEventListeners() {
+                this.setupFormatSelection();
+                
+                document.getElementById('createBtn').addEventListener('click', () => {
+                    this.createCanvasGroup();
+                });
+                
+                document.getElementById('syncBtn').addEventListener('click', () => {
+                    this.syncCanvases();
+                });
+
+                document.getElementById('applyOptimizationBtn').addEventListener('click', () => {
+                    this.applyInstagramOptimization();
+                });
+
+                document.getElementById('skipOptimizationBtn').addEventListener('click', () => {
+                    this.skipOptimization();
+                });
+                
+                window.addEventListener('message', (event) => {
+                    this.handlePluginMessage(event);
+                });
+            }
+            
+            setupFormatSelection() {
+                const formatItems = document.querySelectorAll('.format-item');
+                
+                formatItems.forEach(item => {
+                    const checkbox = item.querySelector('.format-checkbox');
+                    const formatKey = item.dataset.format;
+                    
+                    item.addEventListener('click', (e) => {
+                        if (e.target.type === 'checkbox') return;
+                        checkbox.checked = !checkbox.checked;
+                        this.updateFormatSelection(item, checkbox, formatKey);
+                    });
+                    
+                    checkbox.addEventListener('change', () => {
+                        this.updateFormatSelection(item, checkbox, formatKey);
+                    });
+                });
+            }
+            
+            updateFormatSelection(item, checkbox, formatKey) {
+                if (checkbox.checked) {
+                    item.classList.add('selected');
+                    if (!this.selectedFormats.includes(formatKey)) {
+                        this.selectedFormats.push(formatKey);
+                    }
+                } else {
+                    item.classList.remove('selected');
+                    this.selectedFormats = this.selectedFormats.filter(f => f !== formatKey);
+                }
+                
+                this.updateCreateButton();
+            }
+            
+            updateCreateButton() {
+                const createBtn = document.getElementById('createBtn');
+                createBtn.disabled = this.selectedFormats.length === 0;
+            }
+            
+            createCanvasGroup() {
+                if (this.selectedFormats.length === 0) {
+                    this.showMessage('Please select at least one format', 'error');
+                    return;
+                }
+                
+                this.showProgress();
+                this.sendMessage('create-canvas-group', {
+                    selectedFormats: this.selectedFormats
+                });
+            }
+
+            syncCanvases() {
+                if (!this.isActive || this.childCanvases.length === 0) {
+                    this.showMessage('No canvas group found. Create canvas group first.', 'error');
+                    return;
+                }
+
+                this.showSyncProgress();
+                this.sendMessage('sync-canvases');
+            }
+
+            applyInstagramOptimization() {
+                const instagramStoryCanvas = this.childCanvases.find(canvas => canvas.key === 'instagram-story');
+                
+                if (!instagramStoryCanvas) {
+                    this.showMessage('No Instagram Story canvas found to optimize.', 'error');
+                    return;
+                }
+
+                this.showOptimizationStatus('Applying Instagram Story optimizations...');
+                this.sendMessage('optimize-instagram-story', {
+                    canvasId: instagramStoryCanvas.frameId
+                });
+            }
+
+            skipOptimization() {
+                this.hideOptimizeCard();
+                this.showMessage('Instagram Story optimization skipped. Your design is ready!', 'success');
+            }
+            
+            sendMessage(type, data = {}) {
+                parent.postMessage({
+                    pluginMessage: { type, data }
+                }, '*');
+            }
+            
+            handlePluginMessage(event) {
+                const message = event.data.pluginMessage;
+                if (!message) return;
+                
+                console.log('Received:', message);
+                
+                const handlers = {
+                    'canvas-group-created': (data) => this.onCanvasGroupCreated(data),
+                    'progress-update': (data) => this.onProgressUpdate(data),
+                    'sync-progress': (data) => this.onSyncProgress(data),
+                    'sync-complete': (data) => this.onSyncComplete(data),
+                    'optimization-complete': (data) => this.onOptimizationComplete(data),
+                    'error': (data) => this.showMessage(data.message, 'error')
+                };
+                
+                const handler = handlers[message.type];
+                if (handler) {
+                    handler(message.data);
+                }
+            }
+            
+            onCanvasGroupCreated(data) {
+                this.masterCanvas = data.masterCanvas;
+                this.childCanvases = data.childCanvases;
+                this.isActive = true;
+                
+                this.hideProgress();
+                this.showControlCard();
+                this.updateCanvasList();
+                
+                this.showMessage('Canvas group created! Start designing on the master canvas.', 'success');
+            }
+            
+            onProgressUpdate(data) {
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                
+                progressFill.style.width = data.progress + '%';
+                progressText.textContent = data.message;
+            }
+
+            onSyncProgress(data) {
+                const syncProgressText = document.getElementById('syncProgressText');
+                syncProgressText.textContent = data.message;
+            }
+
+            onSyncComplete(data) {
+                this.hideSyncProgress();
+                
+                const syncStatus = document.getElementById('syncStatus');
+                syncStatus.classList.remove('hidden');
+                syncStatus.innerHTML = `
+                    <strong>✅ Sync Complete!</strong><br>
+                    ${data.message}<br>
+                    <small>Elements: ${data.elementCount || 0} | Canvases: ${data.canvasCount || 0}</small>
+                `;
+                
+                setTimeout(() => {
+                    syncStatus.classList.add('hidden');
+                    this.checkForOptimizationOpportunity();
+                }, 3000);
+                
+                this.showMessage(data.message, 'success');
+            }
+
+            checkForOptimizationOpportunity() {
+                const hasInstagramStory = this.childCanvases.some(canvas => canvas.key === 'instagram-story');
+                
+                if (hasInstagramStory) {
+                    this.showOptimizeCard();
+                }
+            }
+
+            onOptimizationComplete(data) {
+                this.hideOptimizationStatus();
+                this.hideOptimizeCard();
+                this.showMessage(data.message, 'success');
+            }
+            
+            showProgress() {
+                const progressCard = document.getElementById('progressCard');
+                progressCard.classList.remove('hidden');
+                progressCard.classList.add('fade-in');
+                
+                document.getElementById('progressFill').style.width = '0%';
+                document.getElementById('progressText').textContent = 'Starting...';
+            }
+            
+            hideProgress() {
+                document.getElementById('progressCard').classList.add('hidden');
+            }
+
+            showSyncProgress() {
+                const syncProgressCard = document.getElementById('syncProgressCard');
+                syncProgressCard.classList.remove('hidden');
+                syncProgressCard.classList.add('fade-in');
+                
+                document.getElementById('syncProgressText').textContent = 'Preparing sync...';
+            }
+            
+            hideSyncProgress() {
+                document.getElementById('syncProgressCard').classList.add('hidden');
+            }
+            
+            showControlCard() {
+                const controlCard = document.getElementById('controlCard');
+                controlCard.classList.remove('hidden');
+                controlCard.classList.add('fade-in');
+            }
+
+            showOptimizeCard() {
+                const optimizeCard = document.getElementById('optimizeCard');
+                optimizeCard.classList.remove('hidden');
+                optimizeCard.classList.add('fade-in');
+            }
+
+            hideOptimizeCard() {
+                document.getElementById('optimizeCard').classList.add('hidden');
+            }
+
+            showOptimizationStatus(message) {
+                const optimizationStatus = document.getElementById('optimizationStatus');
+                optimizationStatus.classList.remove('hidden');
+                optimizationStatus.innerHTML = `<strong>⚡ ${message}</strong>`;
+            }
+
+            hideOptimizationStatus() {
+                document.getElementById('optimizationStatus').classList.add('hidden');
+            }
+            
+            updateCanvasList() {
+                const canvasList = document.getElementById('canvasList');
+                canvasList.innerHTML = '';
+                
+                this.childCanvases.forEach(canvas => {
+                    const item = document.createElement('div');
+                    item.className = 'canvas-item';
+                    item.innerHTML = `
+                        <div class="canvas-name">${canvas.name}</div>
+                        <div class="canvas-size">${canvas.width} × ${canvas.height}</div>
+                    `;
+                    canvasList.appendChild(item);
+                });
+            }
+            
+            showMessage(message, type = 'success') {
+                const container = document.getElementById('messageContainer');
+                
+                const messageEl = document.createElement('div');
+                messageEl.className = `message message-${type} fade-in`;
+                messageEl.innerHTML = `
+                    <span>${type === 'success' ? '✅' : '⚠️'}</span>
+                    <span>${message}</span>
+                `;
+                
+                container.appendChild(messageEl);
+                
+                setTimeout(() => {
+                    messageEl.remove();
+                }, 4000);
+            }
+        }
+        
+        new CanvasKitGeometric();
+        console.log('CanvasKit Geometric UI loaded');
+    </script>
+</body>
+</html>
